@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Oak — Fine Dining Restaurant</title>
+    <meta name="description" content="Ember & Oak — An exquisite fine dining experience with seasonal ingredients, craft cocktails, and an unforgettable atmosphere.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Ember <span class="logo-ampersand">&</span> Oak</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Story</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#reservation" class="nav-link nav-cta">Reserve a Table</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="images/hero.png" alt="Ember & Oak signature dish" class="hero-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle animate-fade-up">✦ FINE DINING EXPERIENCE ✦</p>
+            <h1 class="hero-title animate-fade-up delay-1">
+                Where Every Dish<br>
+                <span class="hero-title-accent">Tells a Story</span>
+            </h1>
+            <p class="hero-desc animate-fade-up delay-2">
+                Seasonal ingredients, artful presentation, and flavors that linger in your memory.
+            </p>
+            <div class="hero-buttons animate-fade-up delay-3">
+                <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                <a href="#reservation" class="btn btn-outline">Reserve a Table</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-left">
+                    <img src="images/interior.png" alt="Ember & Oak interior">
+                    <div class="about-image-badge">
+                        <span class="badge-number">12</span>
+                        <span class="badge-text">Years of<br>Excellence</span>
+                    </div>
+                </div>
+                <div class="about-content reveal-right">
+                    <p class="section-tag">Our Story</p>
+                    <h2 class="section-title">A Passion for<br><span class="text-accent">Exceptional Flavors</span></h2>
+                    <p class="about-text">
+                        Founded in 2014, Ember & Oak was born from a simple belief: dining should be an experience that engages all senses. Our chef-driven menu celebrates the finest seasonal ingredients, sourced from local farms and artisan producers.
+                    </p>
+                    <p class="about-text">
+                        Every dish is crafted with precision, creativity, and a deep respect for culinary tradition — reimagined for the modern palate.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Menu Items</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="15">0</span><span class="stat-suffix">K+</span>
+                            <span class="stat-label">Happy Guests</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" data-target="8">0</span>
+                            <span class="stat-label">Awards Won</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="features-strip">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item reveal-up">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Wood-Fired Grill</h3>
+                    <p>Cooked over oak & cherry wood for a rich, smoky depth of flavor</p>
+                </div>
+                <div class="feature-item reveal-up delay-1">
+                    <div class="feature-icon">🌿</div>
+                    <h3>Farm to Table</h3>
+                    <p>Locally sourced seasonal ingredients from trusted regional farms</p>
+                </div>
+                <div class="feature-item reveal-up delay-2">
+                    <div class="feature-icon">🍷</div>
+                    <h3>Curated Wine List</h3>
+                    <p>Over 120 wines hand-selected by our sommelier to complement every dish</p>
+                </div>
+                <div class="feature-item reveal-up delay-3">
+                    <div class="feature-icon">🍸</div>
+                    <h3>Craft Cocktails</h3>
+                    <p>Signature cocktails crafted with house-made syrups and fresh botanicals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">Our Menu</p>
+                <h2 class="section-title">Crafted with <span class="text-accent">Passion</span></h2>
+                <p class="section-desc">A curated selection from our seasonal menu. Prices reflect our commitment to quality ingredients.</p>
+            </div>
+
+            <div class="menu-tabs reveal-up">
+                <button class="menu-tab active" data-tab="starters">Starters</button>
+                <button class="menu-tab" data-tab="mains">Main Course</button>
+                <button class="menu-tab" data-tab="desserts">Desserts</button>
+                <button class="menu-tab" data-tab="drinks">Cocktails</button>
+            </div>
+
+            <div class="menu-content">
+                <!-- Starters -->
+                <div class="menu-panel active" id="starters">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Burrata & Heirloom Tomato</h3>
+                                <span class="menu-item-price">$18</span>
+                            </div>
+                            <p class="menu-item-desc">Creamy burrata, vine-ripened tomatoes, basil oil, aged balsamic reduction</p>
+                            <span class="menu-item-tag">Chef's Pick</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Seared Scallops</h3>
+                                <span class="menu-item-price">$24</span>
+                            </div>
+                            <p class="menu-item-desc">Pan-seared diver scallops, cauliflower purée, crispy pancetta, truffle oil</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Tuna Tartare</h3>
+                                <span class="menu-item-price">$22</span>
+                            </div>
+                            <p class="menu-item-desc">Yellowfin tuna, avocado mousse, sesame, crispy wonton, citrus ponzu</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Wild Mushroom Soup</h3>
+                                <span class="menu-item-price">$16</span>
+                            </div>
+                            <p class="menu-item-desc">Forest mushroom blend, black truffle cream, sourdough croutons</p>
+                            <span class="menu-item-tag vegan">Vegetarian</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mains -->
+                <div class="menu-panel" id="mains">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Wagyu Ribeye Steak</h3>
+                                <span class="menu-item-price">$65</span>
+                            </div>
+                            <p class="menu-item-desc">12oz A5 wagyu, bone marrow butter, roasted garlic, seasonal vegetables</p>
+                            <span class="menu-item-tag">Signature</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Pan-Roasted Salmon</h3>
+                                <span class="menu-item-price">$38</span>
+                            </div>
+                            <p class="menu-item-desc">Scottish salmon, lemon beurre blanc, asparagus, fingerling potatoes</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Truffle Risotto</h3>
+                                <span class="menu-item-price">$34</span>
+                            </div>
+                            <p class="menu-item-desc">Arborio rice, black truffle, wild mushrooms, aged parmesan, truffle oil</p>
+                            <span class="menu-item-tag vegan">Vegetarian</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Herb-Crusted Lamb Rack</h3>
+                                <span class="menu-item-price">$52</span>
+                            </div>
+                            <p class="menu-item-desc">New Zealand lamb, rosemary crust, red wine jus, potato gratin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-panel" id="desserts">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Dark Chocolate Fondant</h3>
+                                <span class="menu-item-price">$16</span>
+                            </div>
+                            <p class="menu-item-desc">Valrhona chocolate, molten center, vanilla bean ice cream, gold leaf</p>
+                            <span class="menu-item-tag">Chef's Pick</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Crème Brûlée</h3>
+                                <span class="menu-item-price">$14</span>
+                            </div>
+                            <p class="menu-item-desc">Tahitian vanilla custard, caramelized sugar crust, fresh berries</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Tiramisu</h3>
+                                <span class="menu-item-price">$15</span>
+                            </div>
+                            <p class="menu-item-desc">Espresso-soaked ladyfingers, mascarpone cream, cocoa, amaretto</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Seasonal Fruit Tart</h3>
+                                <span class="menu-item-price">$14</span>
+                            </div>
+                            <p class="menu-item-desc">Butter pastry, vanilla pastry cream, fresh seasonal fruits, apricot glaze</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div class="menu-panel" id="drinks">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Ember Old Fashioned</h3>
+                                <span class="menu-item-price">$18</span>
+                            </div>
+                            <p class="menu-item-desc">Smoked bourbon, demerara syrup, aromatic bitters, flamed orange peel</p>
+                            <span class="menu-item-tag">Signature</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Garden Spritz</h3>
+                                <span class="menu-item-price">$16</span>
+                            </div>
+                            <p class="menu-item-desc">Gin, elderflower liqueur, cucumber, fresh basil, prosecco top</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Midnight Manhattan</h3>
+                                <span class="menu-item-price">$19</span>
+                            </div>
+                            <p class="menu-item-desc">Rye whiskey, sweet vermouth, activated charcoal, Luxardo cherry</p>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-header">
+                                <h3 class="menu-item-name">Passion & Smoke</h3>
+                                <span class="menu-item-price">$17</span>
+                            </div>
+                            <p class="menu-item-desc">Mezcal, passion fruit, lime, agave, smoked chili rim</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">Gallery</p>
+                <h2 class="section-title">A Feast for <span class="text-accent">the Eyes</span></h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-large reveal-up">
+                    <img src="images/hero.png" alt="Signature dish at Ember & Oak">
+                    <div class="gallery-overlay">
+                        <span>Signature Dishes</span>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-up delay-1">
+                    <img src="images/interior.png" alt="Restaurant interior">
+                    <div class="gallery-overlay">
+                        <span>Our Space</span>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-up delay-2">
+                    <img src="images/dishes.png" alt="Seasonal menu highlights">
+                    <div class="gallery-overlay">
+                        <span>Seasonal Menu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation" id="reservation">
+        <div class="container">
+            <div class="reservation-grid">
+                <div class="reservation-info reveal-left">
+                    <p class="section-tag">Reservations</p>
+                    <h2 class="section-title">Reserve Your <span class="text-accent">Table</span></h2>
+                    <p class="reservation-text">
+                        Join us for an unforgettable dining experience. For parties of 8 or more, please contact us directly.
+                    </p>
+                    <div class="reservation-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <div>
+                                <strong>Location</strong>
+                                <p>142 Oak Street, Downtown<br>New York, NY 10013</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🕐</span>
+                            <div>
+                                <strong>Hours</strong>
+                                <p>Tue - Thu: 5:30 PM – 10:00 PM<br>Fri - Sat: 5:30 PM – 11:00 PM<br>Sun: 5:00 PM – 9:30 PM<br>Mon: Closed</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📞</span>
+                            <div>
+                                <strong>Contact</strong>
+                                <p>+1 (212) 555-0142<br>hello@emberandoak.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reservation-form-wrap reveal-right">
+                    <form class="reservation-form" id="reservationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Time</label>
+                                <select id="time" required>
+                                    <option value="">Select time</option>
+                                    <option>5:30 PM</option>
+                                    <option>6:00 PM</option>
+                                    <option>6:30 PM</option>
+                                    <option>7:00 PM</option>
+                                    <option>7:30 PM</option>
+                                    <option>8:00 PM</option>
+                                    <option>8:30 PM</option>
+                                    <option>9:00 PM</option>
+                                    <option>9:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guests">Guests</label>
+                                <select id="guests" required>
+                                    <option value="">Number of guests</option>
+                                    <option>1 Guest</option>
+                                    <option>2 Guests</option>
+                                    <option>3 Guests</option>
+                                    <option>4 Guests</option>
+                                    <option>5 Guests</option>
+                                    <option>6 Guests</option>
+                                    <option>7 Guests</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="occasion">Occasion</label>
+                                <select id="occasion">
+                                    <option value="">Select (optional)</option>
+                                    <option>Birthday</option>
+                                    <option>Anniversary</option>
+                                    <option>Business Dinner</option>
+                                    <option>Date Night</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="notes">Special Requests</label>
+                            <textarea id="notes" rows="3" placeholder="Dietary requirements, seating preferences, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Confirm Reservation</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo">
+                        <span class="logo-icon">✦</span>
+                        <span class="logo-text">Ember <span class="logo-ampersand">&</span> Oak</span>
+                    </a>
+                    <p class="footer-tagline">Where every dish tells a story.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TripAdvisor">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 004.04 10.43 5.976 5.976 0 004.075-1.6L12 19.705l1.922-2.09a5.976 5.976 0 004.075 1.6 5.997 5.997 0 004.04-10.43L24 6.648h-4.35a13.573 13.573 0 00-7.644-2.353zM6.003 17.212a3.997 3.997 0 110-7.994 3.997 3.997 0 010 7.994zm11.994 0a3.997 3.997 0 110-7.994 3.997 3.997 0 010 7.994zM6.003 11.218a2 2 0 100 4 2 2 0 000-4zm11.994 0a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours-list">
+                        <li><span>Tue – Thu</span><span>5:30 – 10:00 PM</span></li>
+                        <li><span>Fri – Sat</span><span>5:30 – 11:00 PM</span></li>
+                        <li><span>Sunday</span><span>5:00 – 9:30 PM</span></li>
+                        <li><span>Monday</span><span>Closed</span></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p class="footer-newsletter-text">Get updates on seasonal menus, events & exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ember & Oak. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-message">
+            <strong>Reservation Confirmed!</strong>
+            <p>We'll send a confirmation email shortly.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
