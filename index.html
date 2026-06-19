@@ -135,6 +135,17 @@
                 <p class="section-desc">A curated selection from our seasonal menu. Prices reflect our commitment to quality ingredients.</p>
             </div>
 
+            <!-- Menu Search + Diet Filters -->
+            <div class="menu-toolbar reveal-up">
+                <input type="text" id="menuSearch" class="menu-search" placeholder="Search menu...">
+                <div class="diet-filters">
+                    <button class="diet-filter-btn" data-filter="all">All</button>
+                    <button class="diet-filter-btn" data-filter="vegetarian">🌱 Vegetarian</button>
+                    <button class="diet-filter-btn" data-filter="gluten">GF</button>
+                    <button class="diet-filter-btn" data-filter="signature">⭐ Signature</button>
+                </div>
+            </div>
+
             <div class="menu-tabs reveal-up">
                 <button class="menu-tab active" data-tab="starters">Starters</button>
                 <button class="menu-tab" data-tab="mains">Main Course</button>
@@ -315,6 +326,53 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8249;</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">&#8250;</button>
+        <img src="" alt="" id="lightboxImg" class="lightbox-img">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <!-- Open/Closed Widget -->
+    <div class="hours-widget" id="openStatus"></div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="section-tag">What Guests Say</p>
+                <h2 class="section-title">Guest <span class="text-accent">Reviews</span></h2>
+                <p class="section-desc" style="font-size:0.75rem;opacity:0.6;margin-top:4px;">Sample reviews for demonstration purposes</p>
+            </div>
+            <div class="testimonial-carousel">
+                <div class="testimonial-card active">
+                    <p class="testimonial-text">"An extraordinary dining experience. The truffle risotto was the best I've ever had, and the ambiance is absolutely magical."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Emily R.</span>
+                        <span class="author-stars">★★★★★</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"From the warm welcome to the last sip of the Ember Old Fashioned — every detail was perfect. A true gem in the city."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Michael T.</span>
+                        <span class="author-stars">★★★★★</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"We celebrated our anniversary here and it exceeded all expectations. The staff made us feel like royalty. Already planning our next visit!"</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Sarah & David K.</span>
+                        <span class="author-stars">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots"></div>
         </div>
     </section>
 

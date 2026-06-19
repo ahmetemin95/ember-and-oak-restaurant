@@ -209,4 +209,165 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ---------- Gallery Lightbox ----------
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    if (lightbox) {
+        const galleryImages = [];
+        let lightboxIndex = 0;
+
+        galleryItems.forEach((item, i) => {
+            const img = item.querySelector('img');
+            const overlay = item.querySelector('.gallery-overlay span');
+            galleryImages.push({ src: img.src, caption: overlay ? overlay.textContent : '' });
+            item.style.cursor = 'pointer';
+            item.addEventListener('click', () => {
+                lightboxIndex = i;
+                showLightbox(i);
+            });
+        });
+
+        function showLightbox(i) {
+            lightboxImg.src = galleryImages[i].src;
+            lightboxCaption.textContent = galleryImages[i].caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            lightboxIndex = (lightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+            showLightbox(lightboxIndex);
+        });
+
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            lightboxIndex = (lightboxIndex + 1) % galleryImages.length;
+            showLightbox(lightboxIndex);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxPrev.click();
+            if (e.key === 'ArrowRight') lightboxNext.click();
+        });
+    }
+
+    // ---------- Menu Search & Diet Filters ----------
+    const menuSearch = document.getElementById('menuSearch');
+    if (menuSearch) {
+        menuSearch.addEventListener('input', () => {
+            const query = menuSearch.value.toLowerCase();
+            document.querySelectorAll('.menu-item').forEach(item => {
+                const name = item.querySelector('.menu-item-name').textContent.toLowerCase();
+                const desc = item.querySelector('.menu-item-desc').textContent.toLowerCase();
+                const tags = item.querySelector('.menu-item-tag');
+                const tagText = tags ? tags.textContent.toLowerCase() : '';
+                const match = name.includes(query) || desc.includes(query) || tagText.includes(query);
+                item.style.display = match ? '' : 'none';
+            });
+        });
+    }
+
+    // Diet filter buttons
+    document.querySelectorAll('.diet-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+            const isActive = btn.classList.contains('active');
+
+            document.querySelectorAll('.diet-filter-btn').forEach(b => b.classList.remove('active'));
+
+            if (!isActive && filter !== 'all') {
+                btn.classList.add('active');
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    const tag = item.querySelector('.menu-item-tag');
+                    const tagText = tag ? tag.textContent.toLowerCase() : '';
+                    item.style.display = tagText.includes(filter) ? '' : 'none';
+                });
+            } else {
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    item.style.display = '';
+                });
+            }
+        });
+    });
+
+    // ---------- Open/Closed Status Widget ----------
+    const statusWidget = document.getElementById('openStatus');
+    if (statusWidget) {
+        const hours = {
+            0: null, // Sun special
+            1: null, // Mon closed
+            2: [17.5, 22],
+            3: [17.5, 22],
+            4: [17.5, 22],
+            5: [17.5, 23],
+            6: [17.5, 23],
+        };
+        // Sunday
+        hours[0] = [17, 21.5];
+
+        const now = new Date();
+        const day = now.getDay();
+        const currentHour = now.getHours() + now.getMinutes() / 60;
+        const todayHours = hours[day];
+
+        if (!todayHours) {
+            statusWidget.innerHTML = '<span class="status-closed">● Closed Today</span>';
+        } else if (currentHour >= todayHours[0] && currentHour < todayHours[1]) {
+            const closeTime = Math.floor(todayHours[1]) + ':' + (todayHours[1] % 1 ? '30' : '00');
+            statusWidget.innerHTML = '<span class="status-open">● Open Now</span> — Closes at ' + closeTime + ' PM';
+        } else if (currentHour < todayHours[0]) {
+            const openTime = Math.floor(todayHours[0]) + ':' + (todayHours[0] % 1 ? '30' : '00');
+            statusWidget.innerHTML = '<span class="status-closed">● Closed</span> — Opens at ' + openTime + ' PM';
+        } else {
+            statusWidget.innerHTML = '<span class="status-closed">● Closed</span> — See you tomorrow!';
+        }
+    }
+
+    // ---------- Testimonial Carousel ----------
+    const testimonials = document.querySelectorAll('.testimonial-card');
+    const dotsContainer = document.getElementById('testimonialDots');
+    let currentTestimonial = 0;
+
+    if (testimonials.length > 0 && dotsContainer) {
+        // Create dots
+        testimonials.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.classList.add('carousel-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToTestimonial(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function goToTestimonial(index) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            dotsContainer.querySelectorAll('.carousel-dot').forEach(d => d.classList.remove('active'));
+            testimonials[index].classList.add('active');
+            dotsContainer.children[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        // Auto-rotate
+        setInterval(() => {
+            goToTestimonial((currentTestimonial + 1) % testimonials.length);
+        }, 5000);
+    }
+
 });
